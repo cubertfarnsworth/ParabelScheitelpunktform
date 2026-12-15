@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Interaktives Parabel-Labor: Scheitelpunktform und Normalform entdecken, vergleichen und üben.">
+  <title>Parabel-Labor – Quadratische Funktionen entdecken</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="math-core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="Parabel-Labor Startseite">
+      <span class="brand-mark" aria-hidden="true">∿</span>
+      <span>MATHEWERKSTATT</span>
+    </a>
+    <span class="topbar-note">Interaktive Lernumgebung</span>
+  </header>
+
+  <main class="page" id="start">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> QUADRATISCHE FUNKTIONEN</div>
+      <h1>Das <span>Parabel-Labor</span></h1>
+      <p>Verändere die Parameter, beobachte den Graphen und entdecke, wie Scheitelpunktform und Normalform zusammenhängen.</p>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Arbeitsmodus">
+      <button class="tab-button active" type="button" data-screen="explore" aria-pressed="true">
+        <span class="tab-icon" aria-hidden="true">⌁</span> Entdecken
+      </button>
+      <button class="tab-button" type="button" data-screen="practice" aria-pressed="false">
+        <span class="tab-icon" aria-hidden="true">✎</span> Üben
+      </button>
+    </nav>
+
+    <section id="exploreScreen" class="screen">
+      <div class="workspace">
+        <section class="graph-card card" aria-labelledby="graphHeading">
+          <div class="card-head graph-head">
+            <div>
+              <div class="section-kicker">LIVE-GRAPH</div>
+              <h2 id="graphHeading">So sieht deine Parabel aus</h2>
+            </div>
+            <label class="toggle-line" for="showReference">
+              <input id="showReference" type="checkbox">
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span>Normalparabel zeigen</span>
+            </label>
+          </div>
+          <div class="equation-strip">
+            <span class="equation-label">DEINE FUNKTION</span>
+            <strong id="equationDisplay" class="equation">f(x) = x²</strong>
+            <span id="functionStatus" class="status-pill">Parabel</span>
+          </div>
+          <div class="graph-wrap">
+            <svg id="graph" viewBox="0 0 900 600" role="img" aria-label="Koordinatensystem mit dem Graphen der aktuellen quadratischen Funktion">
+              <defs>
+                <clipPath id="plotClip"><rect x="63" y="42" width="774" height="516"></rect></clipPath>
+              </defs>
+              <rect x="63" y="42" width="774" height="516" rx="8" class="plot-background"></rect>
+              <g id="gridLayer"></g>
+              <g id="axesLayer"></g>
+              <g id="curveLayer" clip-path="url(#plotClip)"></g>
+              <g id="pointLayer"></g>
+            </svg>
+          </div>
+          <div class="graph-footer">
+            <div class="legend-item"><span class="legend-line main-line"></span> Deine Funktion</div>
+            <div class="legend-item"><span class="legend-line reference-line"></span> Normalparabel</div>
+            <div class="legend-item"><span class="legend-point"></span> Scheitelpunkt</div>
+            <p class="scale-note"><span aria-hidden="true">▦</span> 1 Kästchen = 1 Einheit · Achsenbeschriftung nur ganzzahlig</p>
+          </div>
+        </section>
+
+        <aside class="controls-card card" aria-labelledby="controlsHeading">
+          <div class="card-head">
+            <div>
+              <div class="section-kicker">PARAMETER</div>
+              <h2 id="controlsHeading">Funktion verändern</h2>
+            </div>
+            <button id="resetButton" class="icon-button" type="button" title="Auf Normalparabel zurücksetzen" aria-label="Zurücksetzen">↺</button>
+          </div>
+
+          <div class="form-switch" role="group" aria-label="Darstellungsform auswählen">
+            <button type="button" class="form-button active" data-form="vertex" aria-pressed="true">Scheitelpunktform</button>
+            <button type="button" class="form-button" data-form="standard" aria-pressed="false">Normalform</button>
+          </div>
+
+          <div class="form-expression" id="formExpression">f(x) = a(x − d)² + e</div>
+          <p class="controls-hint" id="controlsHint">Hier kannst du den Streckfaktor und die Lage des Scheitelpunkts verändern.</p>
+          <div id="parameterControls" class="parameter-controls"></div>
+
+          <div class="examples-block">
+            <div class="subhead">BEISPIELE AUSPROBIEREN</div>
+            <div class="example-list">
+              <button type="button" class="example-chip" data-example="0">Verschoben</button>
+              <button type="button" class="example-chip" data-example="1">Gestreckt</button>
+              <button type="button" class="example-chip" data-example="2">Nach unten geöffnet</button>
+              <button type="button" class="example-chip" data-example="3">Normalform</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="insight-grid" aria-label="Eigenschaften und Hinweise">
+        <article class="insight-card card">
+          <div class="insight-icon violet" aria-hidden="true">⌖</div>
+          <div><div class="section-kicker">SCHEITELPUNKT</div><h3 id="vertexValue">S (0 | 0)</h3><p id="vertexDescription">Der Scheitelpunkt ist der tiefste Punkt der Normalparabel.</p></div>
+        </article>
+        <article class="insight-card card">
+          <div class="insight-icon blue" aria-hidden="true">↕</div>
+          <div><div class="section-kicker">ÖFFNUNG & FORM</div><h3 id="shapeValue">Nach oben geöffnet</h3><p id="shapeDescription">Die Parabel hat die normale Breite.</p></div>
+        </article>
+        <article class="insight-card card">
+          <div class="insight-icon amber" aria-hidden="true">ƒ</div>
+          <div><div class="section-kicker">Y-ACHSENABSCHNITT</div><h3 id="interceptValue">c = 0</h3><p>Die Parabel schneidet die y-Achse bei diesem Wert.</p></div>
+        </article>
+      </section>
+
+      <section class="explanation-card card">
+        <div class="explanation-symbol" aria-hidden="true">✦</div>
+        <div><div class="section-kicker">WAS PASSIERT GERADE?</div><p id="liveExplanation" aria-live="polite">Verändere einen Regler: Die Parabel und ihre Eigenschaften werden sofort aktualisiert.</p></div>
+      </section>
+    </section>
+
+    <section id="practiceScreen" class="screen hidden">
+      <div class="practice-layout">
+        <section class="graph-card card practice-graph-card" aria-labelledby="practiceGraphHeading">
+          <div class="card-head">
+            <div><div class="section-kicker">DEINE AUFGABE</div><h2 id="practiceGraphHeading">Lies die Funktion am Graphen ab</h2></div>
+            <span class="status-pill challenge-pill">Knobelrunde</span>
+          </div>
+          <p class="practice-instruction">Untersuche die Parabel. Bestimme die gesuchten Parameter und trage sie rechts ein.</p>
+          <div class="graph-wrap practice-graph-wrap">
+            <svg id="practiceGraph" viewBox="0 0 900 600" role="img" aria-label="Koordinatensystem mit einer Parabel für die Übungsaufgabe">
+              <defs><clipPath id="practicePlotClip"><rect x="63" y="42" width="774" height="516"></rect></clipPath></defs>
+              <rect x="63" y="42" width="774" height="516" rx="8" class="plot-background"></rect>
+              <g id="practiceGridLayer"></g><g id="practiceAxesLayer"></g>
+              <g id="practiceCurveLayer" clip-path="url(#practicePlotClip)"></g><g id="practicePointLayer"></g>
+            </svg>
+          </div>
+          <div class="graph-footer practice-graph-footer">
+            <div class="legend-item"><span class="legend-line main-line"></span> Gesuchte Parabel</div>
+            <p class="scale-note"><span aria-hidden="true">▦</span> 1 Kästchen = 1 Einheit</p>
+          </div>
+        </section>
+
+        <aside class="practice-card card" aria-labelledby="answerHeading">
+          <div class="section-kicker">DEINE ANTWORT</div>
+          <h2 id="answerHeading">Welche Funktion gehört zum Graphen?</h2>
+          <div class="practice-switch" role="group" aria-label="Gesuchte Funktionsform">
+            <button type="button" class="practice-form-button active" data-practice-form="vertex" aria-pressed="true">Scheitelpunktform</button>
+            <button type="button" class="practice-form-button" data-practice-form="standard" aria-pressed="false">Normalform</button>
+          </div>
+          <div id="answerFields" class="answer-fields"></div>
+          <div class="practice-actions">
+            <button id="checkAnswer" class="primary-button" type="button">Antwort überprüfen <span aria-hidden="true">→</span></button>
+            <button id="hintButton" class="secondary-button" type="button">Tipp anzeigen</button>
+          </div>
+          <div id="practiceFeedback" class="feedback" aria-live="polite">Tipp: Lies zuerst den Scheitelpunkt am ganzzahligen Raster ab. Überlege dann, wie breit oder schmal die Parabel ist.</div>
+          <button id="newExercise" class="new-exercise-button" type="button">Neue Aufgabe <span aria-hidden="true">↻</span></button>
+        </aside>
+      </div>
+      <div class="practice-footnote"><strong>So geht's:</strong> Am Scheitelpunkt kannst du d und e direkt ablesen. Mit dem Abstand eines weiteren Graphenpunkts zum Scheitelpunkt findest du den Faktor a.</div>
+    </section>
+
+    <footer class="page-footer">
+      <span>PARABEL-LABOR</span><span>Mathematik verstehen durch Ausprobieren</span>
+    </footer>
+  </main>
+</body>
+</html>
